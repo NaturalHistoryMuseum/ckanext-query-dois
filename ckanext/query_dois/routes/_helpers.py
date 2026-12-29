@@ -368,6 +368,11 @@ def render_multisearch_doi_page(query_doi: QueryDOI):
                     'title': package['title'],
                     'name': package['name'],
                     'resource_ids': package_accessible_resources,
+                    **{
+                        key: package[key]
+                        for key in ('license_id', 'license_title', 'license_url')
+                        if package.get(key)
+                    },
                 }
         offset += len(packages)
 

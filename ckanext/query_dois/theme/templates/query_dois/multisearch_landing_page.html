@@ -103,6 +103,10 @@
                         <tr>
                             <td><a href="{{ package_url }}">{{ package_info['title'] }}</a> / <a
                                     href="{{ resource_url }}">{{ resource_info['name'] }}</a></td>
+                            <td>
+                                <b>{{ _('License:') }}</b>
+                                {% snippet "snippets/license.html", pkg_dict=package_info, text_only=True %}
+                            </td>
                             <td><b>{{ count }} {{ _('records') }}</b></td>
                         </tr>
                     {% endfor %}
